@@ -1,226 +1,376 @@
-import { Elder, EventInfo, LoreArticle, Proverb, WorkshopProposal, PartnerOrg, DonationRecord } from "../types";
-
-export const INITIAL_ELDERS: Elder[] = [
-  {
-    id: "elder-1",
-    name: "Mzee Ousmane Diop",
-    title: "Master Griot & Oral Historian",
-    tribe: "Wolof / Mandinka",
-    country: "Senegal",
-    region: "West Africa",
-    bio: "For over five decades, Mzee Ousmane has carried the kora and the oral memory of the Mali and Jolof empires. He travels across West Africa mediating communal peace through ancestral genealogy and musical storytelling.",
-    photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=75",
-    wisdomQuote: "A tree without roots cannot withstand the storm; a people without their stories are strangers in their own land.",
-    targetAmount: 850,
-    raisedAmount: 620,
-    travelNeeds: ["Flight from Dakar to Nairobi", "4-day accommodation in Rift Valley", "Herbal tea dietary accommodations"],
-    featured: true
-  },
-  {
-    id: "elder-2",
-    name: "Laibon Ole Lekuton",
-    title: "Maasai Spiritual Leader & Rainmaker",
-    tribe: "Maasai",
-    country: "Kenya / Tanzania",
-    region: "East Africa",
-    bio: "As a revered Laibon of the Loita Plains, Ole Lekuton bridges traditional cattle-herding wisdom with modern wildlife conservation. He leads sunrise libations asking Enkai (God) for harmony between people and wildlife.",
-    photo: "https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=400&q=75",
-    wisdomQuote: "We do not inherit the earth from our ancestors; we borrow it from our children and the beasts of the savanna.",
-    targetAmount: 450,
-    raisedAmount: 450,
-    travelNeeds: ["4x4 overland transport from Mara", "Ceremonial lodging", "Community assistant support"],
-    featured: true
-  },
-  {
-    id: "elder-3",
-    name: "Gogo Mandisa Dlamini",
-    title: "Senior Sangoma & Herbalist",
-    tribe: "Zulu",
-    country: "South Africa",
-    region: "Southern Africa",
-    bio: "Initiated in the sacred Drakensberg mountains, Gogo Mandisa specializes in using indigenous fynbos and roots for emotional and spiritual trauma healing. She has mentored over 200 young traditional healers.",
-    photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=75",
-    wisdomQuote: "Umuntu ngumuntu ngabantu—I am because you are. When one leaf is healed, the whole branch rejoices.",
-    targetAmount: 900,
-    raisedAmount: 340,
-    travelNeeds: ["Round-trip flight Johannesburg to Nairobi", "Safe transit for sacred medicinal herbs", "Accessible ground transport"],
-    featured: true
-  },
-  {
-    id: "elder-4",
-    name: "Baba Nii Aryee",
-    title: "Wulomo (Chief Priest) & Earth Steward",
-    tribe: "Ga / Ashanti",
-    country: "Ghana",
-    region: "West Africa",
-    bio: "Guardian of the sacred groves along the Gulf of Guinea, Baba Nii champions the restoration of taboo forests and coastal lagoons as living spiritual entities that protect coastal communities from erosion.",
-    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=75",
-    wisdomQuote: "When the river is calm, do not forget the spring from which it flowed.",
-    targetAmount: 800,
-    raisedAmount: 710,
-    travelNeeds: ["Flight Accra to Nairobi", "Ceremonial white linens & regalia transport", "Translator support (Ga/Twi to English)"],
-    featured: false
-  },
-  {
-    id: "elder-5",
-    name: "Mama Keren Xhoo",
-    title: "San Healer & Trance Dancer",
-    tribe: "San / Bushmen",
-    country: "Botswana / Namibia",
-    region: "Southern Africa",
-    bio: "Representing one of the oldest surviving continuous cultures on Earth, Mama Keren shares the healing power of the San trance dance and ancient desert water-finding wisdom.",
-    photo: "https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=400&q=75",
-    wisdomQuote: "The stars are our campfires in the sky; when we dance around our fire on earth, we converse with the cosmos.",
-    targetAmount: 950,
-    raisedAmount: 480,
-    travelNeeds: ["Charter connection from Kalahari", "Warm evening blankets for highland air", "Translator for Khoisan click dialects"],
-    featured: true
-  },
-  {
-    id: "elder-6",
-    name: "Abba Tesfaye Bekele",
-    title: "Orthodox Anchorite & Herbalist",
-    tribe: "Oromo / Amhara",
-    country: "Ethiopia",
-    region: "East Africa",
-    bio: "Guardian of the ancient church forests of northern Ethiopia, Abba Tesfaye protects biodiversity islands around sacred sanctuaries where rare birds and medicinal trees thrive in peace.",
-    photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=75",
-    wisdomQuote: "The forest is the garment of the sacred; strip the trees, and the prayers lose their shelter.",
-    targetAmount: 600,
-    raisedAmount: 590,
-    travelNeeds: ["Flight Addis Ababa to Nairobi", "Vegetarian fasting meals", "Quiet contemplation quarter"],
-    featured: false
-  }
-];
-
-export const UPCOMING_GATHERING: EventInfo = {
-  id: "sut-africa-2026",
-  title: "The Great Rift Valley Convergence",
-  subtitle: "Awakening the Ancestral Fire of Ubuntu",
-  dates: "September 26, 2026",
-  location: "Bahai Faith Centre, Nakuru (Hybrid Physical & Global Virtual Access)",
-  theme: "Healing the Land, Uniting the Tribes, Empowering the Youth",
-  description: "On this sacred day, elders, healers, conservationists, and youth from over 40 African nations and the diaspora will gather beneath the ancient acacias and baobabs of the Great Rift Valley. Here, where humanity first walked upright, we join our voices in sunrise libations, oral storytelling, drum healing, and practical workshops on Indigenous ecology.",
-  heroImage: "https://images.unsplash.com/photo-1516026974298-531bf4251037?auto=format&fit=crop&w=1200&q=75",
-  schedule: [
-    {
-      id: "act-1",
-      time: "06:00 AM – 07:30 AM",
-      title: "Sunrise Libations & Blessing of the Four Winds",
-      category: "ceremony",
-      location: "The Grand Baobab Altar",
-      leader: "Laibon Ole Lekuton & Gogo Mandisa",
-      description: "As the golden sun rises over the Rift Valley escarpment, elders pour water and milk onto the red earth, calling upon the ancestors and Enkai for peace across the continent."
-    },
-    {
-      id: "act-2",
-      time: "09:30 AM – 11:30 AM",
-      title: "Under the Baobab Tree: Oral Histories of Migration & Brotherhood",
-      category: "storytelling",
-      location: "The Central Amphitheater",
-      leader: "Mzee Ousmane Diop (Master Griot)",
-      description: "An immersive storytelling circle where master griots recount ancient treaties of kinship between West, East, and Southern African kingdoms long before colonial borders existed."
-    },
-    {
-      id: "act-3",
-      time: "01:30 PM – 03:30 PM",
-      title: "Sacred Ecology & Indigenous Drought-Resistant Farming",
-      category: "ecology",
-      location: "The Permaculture Demonstration Plots",
-      leader: "Baba Nii Aryee & Agronomy Team",
-      description: "Hands-on field workshop exploring traditional Zai pits, water harvesting, and preserving ancient African millet and sorghum seed banks against climate change."
-    },
-    {
-      id: "act-4",
-      time: "04:00 PM – 06:00 PM",
-      title: "Youth Rites of Passage & Ancestral Mentorship",
-      category: "youth",
-      location: "The Youth Council Circle",
-      leader: "African Youth Ambassadors & Abba Tesfaye",
-      description: "A dialogue bridging elders and Gen-Z leaders on cultural identity, digital storytelling, ethical leadership, and overcoming tribalism through modern Ubuntu."
-    },
-    {
-      id: "act-5",
-      time: "07:30 PM – 10:00 PM",
-      title: "The Great Drum Circle & San Trance Healing Dance",
-      category: "healing",
-      location: "The Sacred Fire Plaza",
-      leader: "Mama Keren Xhoo & Master Drummers of West Africa",
-      description: "An electrifying night of polyrhythmic drumming, kora melodies, and communal dance designed to release collective grief and awaken spiritual joy."
-    }
-  ]
-};
-
-export const INITIAL_PROPOSALS: WorkshopProposal[] = [];
+import { LoreArticle, Proverb } from "../types";
+import mountKenyaImg from "../assets/images/mount_kenya_sacred_1798201832264.jpg";
+import baobabImg from "../assets/images/baobab_tree_council_1798201830664.jpg";
+import nileImg from "../assets/images/nile_river_unity_1798201832005.jpg";
+import lakeVictoriaImg from "../assets/images/lake_victoria_nam_lolwe_1798204125173.jpg";
+import kayaForestImg from "../assets/images/kaya_sacred_forest_1798204126205.jpg";
+import riftValleyImg from "../assets/images/rift_valley_lengai_1798204127489.jpg";
+import greatZimbabweImg from "../assets/images/great_zimbabwe_stone_1798204126592.jpg";
 
 export const LORE_ARTICLES: LoreArticle[] = [
   {
     id: "lore-1",
-    title: "Mount Kenya: The Realm of Ngai and the Sacred Fig Tree",
-    subtitle: "How the Kikuyu and Maasai cosmology honors the majestic white-peaked mountain as the terrestrial throne of the Supreme Creator.",
+    title: "Mount Kenya (Kĩrĩnyaga): Throne of Ngai & the Mũgumo Tree",
+    subtitle:
+      "How Gĩkũyũ, Embu, Meru, and Maasai traditions orient prayer, homesteads, and forest care around East Africa’s glacial peaks.",
     category: "Sacred Geography",
-    region: "East Africa (Kenya)",
-    summary: "Known as Kirinyaga ('The Mountain of Brightness'), Mount Kenya stands not merely as a geological wonder, but as the cosmic pillar holding the heavens above the earth.",
+    region: "East Africa",
+    location: "Central Highlands, Kenya (5,199 m)",
+    peoples: ["Gĩkũyũ", "Embu", "Meru", "Maasai", "Kamba"],
+    summary:
+      "Rising above the equator with snow-capped peaks Batian, Nelion, and Lenana, Kĩrĩnyaga is revered as a living sanctuary and the water tower sustaining central Kenya.",
     fullText: [
-      "In the beginning, when the Supreme Creator Ngai divided the cosmos, He created Kirinyaga (Mount Kenya) as His resting place when He came down from the heavens to inspect His creation. To the Kikuyu, Embu, and Maasai peoples who dwell in its fertile foothills, the mountain is the compass of all spiritual life.",
-      "Traditional homes were built with their doors facing the snow-capped peaks so that the first morning light would carry blessings from Ngai into the household. When elders gathered to pray for rain during times of drought, they would stand beneath the sacred Mukuyu (fig tree) with their faces lifted toward the glacial heights.",
-      "Today, as glaciers recede due to changing climates, SUT Africa elders remind us that protecting the mountain's forests is not just an environmental duty—it is defending the very sanctuary of the Divine."
+      "Long before modern borders and maps, the communities living around the slopes of Mount Kenya each carried their own name for the mountain’s gleaming peaks. In Gĩkũyũ tradition it is Kĩrĩnyaga (‘the mountain of brightness’ or mottled light where black rock meets white snow); to the Meru it is Kĩrĩmara; to the Kamba, Kĩ-Nyaa; and to the Maasai, Ol Doinyo Keri.",
+      "In Gĩkũyũ cosmology, the Supreme Creator Ngai rested upon Kĩrĩnyaga when surveying creation. Traditional homesteads were laid out so their doorways faced the mountain, letting morning light carry blessing into the family compound. Whenever elders gathered to pray for rain, harvest, or healing of the land, they stood beneath the Mũgumo (sacred wild fig tree, Ficus thonningii) with hands raised toward the peaks.",
+      "Notice the deep unity in diversity reflected in the mountain itself: different peoples look up from different valleys, speak different names, and offer distinct prayers—yet every stream flowing down those volcanic slopes waters all farms and herds alike."
     ],
-    readTime: "4 min read",
-    image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=700&q=75",
-    pdfTitle: "Sacred Mountains of Africa - Conservation Manifesto",
-    pdfSize: "2.4 MB PDF"
+    sacredTerms: [
+      {
+        term: "Kĩrĩnyaga",
+        language: "Gĩkũyũ",
+        meaning: "Mountain of brightness — the traditional name from which Kenya draws its name."
+      },
+      {
+        term: "Mũgumo",
+        language: "Gĩkũyũ",
+        meaning: "Sacred wild fig tree serving as a natural shrine for prayer, peace, and rain petitions."
+      },
+      {
+        term: "Ngai",
+        language: "Gĩkũyũ / Kamba / Maasai",
+        meaning: "The Supreme Creator whose dwelling place is associated with the sky and the high peaks."
+      }
+    ],
+    livingPractice:
+      "Traditional Mũgumo trees are protected from cutting across farming ridges; elders mark moments of reconciliation, seasonal transition, and community blessing around their cooling roots while facing the mountain.",
+    stewardshipNote:
+      "Mount Kenya’s glaciers have retreated sharply over the past century. Safeguarding its highland bamboo and cedar forests protects the headwaters of the Tana and Ewaso Ng’iro rivers for millions of people downstream.",
+    relatedProverb: {
+      quote:
+        "The land does not benefit the one who clears it, but the one who farms it after it is cleared.",
+      source: "Kikuyu proverb · Gĩthaka gĩtigunaga mumi, kĩgunaga mũki"
+    },
+    readTime: "5 min read",
+    image: mountKenyaImg
   },
   {
     id: "lore-2",
-    title: "The Baobab Tree (Adansonia): The Tree of Life and Council of Elders",
-    subtitle: "Why the upside-down tree serves as Africa's ancient pharmacy, water reservoir, and supreme parliament.",
-    category: "Sacred Flora & Fauna",
-    region: "African",
-    summary: "With lifespans exceeding two thousand years, the Baobab is living history. In village tradition, disputes are settled and stories told beneath its cooling shade.",
+    title: "Nam Lolwe & Nnalubaale: Sacred Waters of Lake Victoria",
+    subtitle:
+      "Remembering the living names, canoe craft, and wetland wisdom of the peoples who share Africa’s largest lake.",
+    category: "Sacred Geography",
+    region: "East Africa",
+    location: "Kenya, Uganda & Tanzania Basin",
+    peoples: ["Luo", "Baganda", "Basoga", "Luhya", "Kuria", "Sukuma", "Haya"],
+    summary:
+      "Renamed Lake Victoria in 1858, this vast freshwater sea has always been Nam Lolwe (‘endless lake’) to the Luo and Nnalubaale (‘mother of guardian spirits’) to the Baganda.",
     fullText: [
-      "African legend tells that when the world was young, the Baobab was so proud of its beauty that it boasted to the stars. In response, the Creator planted it upside down, with its gnarled roots reaching toward the sky as a lesson in humility.",
-      "Yet from humility sprang immense generosity. A single ancient baobab can store over 30,000 gallons of water in its fibrous trunk, keeping entire communities alive during severe droughts. Its fruit, rich in Vitamin C and antioxidants, has nourished generations of children.",
-      "In West African Griot culture, poets and musicians were traditionally buried in the hollow trunks of dry baobabs so their stories would become part of the wood, whispering to anyone who leaned their ear against the bark."
+      "Long before John Hanning Speke recorded the name Lake Victoria in 1858, the nations encircling these waters mapped the lake in song, prayer, and lineage. To the Luo on the eastern shores, it is Nam Lolwe—water stretching beyond sight like an inland sea. To the Baganda on the northern and western shores, it is Nnalubaale—home of the guardian spirits (lubaale) from which the great river Kiira (White Nile) begins its journey north.",
+      "Across fishing villages and islands, survival demanded humility before wind and wave. Fishermen read cloud shapes, birds, and shifting lake breezes before launching hand-hewn wooden canoes (yie), recognizing that the water gives freely only to those who respect its seasons and storms.",
+      "Shared between Kenya, Uganda, and Tanzania, the lake embodies unity in diversity in geography: dozens of rivers feed it from highland ridges across multiple nations, reminding surrounding communities that pollution, wetland loss, or care on one shore echoes across every shore."
     ],
-    readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1516026974298-531bf4251037?auto=format&fit=crop&w=700&q=75",
-    pdfTitle: "Baobab & Acacia: Indigenous Tree Lore Trifold",
-    pdfSize: "1.8 MB PDF"
+    sacredTerms: [
+      {
+        term: "Nam Lolwe",
+        language: "Dholuo",
+        meaning: "The endless lake — describing water reaching to the horizon without a visible far bank."
+      },
+      {
+        term: "Nnalubaale",
+        language: "Luganda",
+        meaning: "Mother of guardian spirits — expressing the sacred power and mystery of the lake."
+      },
+      {
+        term: "Riwruok",
+        language: "Dholuo",
+        meaning: "Solidarity and coming together — the cooperative ethic guiding fishing and village life."
+      }
+    ],
+    livingPractice:
+      "Elder fishermen pass down seasonal knowledge of breeding bays and reading weather over open water, paired with songs that pace the oars and keep crews steady across long crossings.",
+    stewardshipNote:
+      "Papyrus wetlands along the shoreline act as living filters that trap silt and shelter young fish. Protecting marsh edges and preventing runoff helps keep Nam Lolwe alive for coming generations.",
+    relatedProverb: {
+      quote: "One person alone cannot put a roof on the granary.",
+      source: "Luo proverb · Ng’at achiel ok yie tat dero"
+    },
+    readTime: "6 min read",
+    image: lakeVictoriaImg
   },
   {
     id: "lore-3",
-    title: "The Legend of the Nile: Artery of Civilization and Unity",
-    subtitle: "Tracing the sacred waters from Lake Victoria and the Ethiopian Highlands down to the Mediterranean Sea.",
-    category: "Cosmology",
-    region: "North & East Africa",
-    summary: "The Nile is the umbilical cord of African civilization. From the ancient Nubian temples of Kush to the modern farming hamlets of Uganda and Sudan, its waters bind diverse tribes into one family.",
-    fullText: [
-      "In ancient Egyptian and Nubian cosmology, the annual flooding of the Nile (the Inundation or Akhet) was celebrated as the tears of Goddess Isis weeping for Osiris, bringing new silt and agricultural rebirth to the desert.",
-      "Further south, at the source of the Blue Nile at Lake Tana in Ethiopia, the waters are revered as Gihon—one of the four rivers flowing out of the Garden of Eden in Orthodox scriptural tradition.",
-      "SUT Africa views the Nile Basin as a supreme symbol of our interdependence: a drop of rain falling on the highlands of Rwanda or Ethiopia eventually quenches the thirst of travelers thousands of miles north in Cairo. What happens upstream blesses or burdens those downstream."
+    title: "The Kaya Sacred Forests of the Mijikenda Coast",
+    subtitle:
+      "How nine coastal communities and their councils of elders preserved living biodiversity sanctuaries through customary law.",
+    category: "Sacred Sites & Heritage",
+    region: "East African Coast",
+    location: "Kilifi, Kwale & Mombasa Counties, Kenya",
+    peoples: [
+      "Giriama",
+      "Digo",
+      "Duruma",
+      "Chonyi",
+      "Rabai",
+      "Ribe",
+      "Kambe",
+      "Kauma",
+      "Jibana"
     ],
+    summary:
+      "Established from the 16th century onward as hilltop homes and now revered ancestral sanctuaries, the Kaya forests are protected by elder councils and inscribed on UNESCO’s World Heritage List.",
+    fullText: [
+      "Along more than 200 kilometers of Kenya’s coastal hills stand forested islands called makaya (singular: kaya). Beginning in the 16th century, the nine closely related Mijikenda communities—Giriama, Digo, Duruma, Chonyi, Rabai, Ribe, Kambe, Kauma, and Jibana—established fortified hilltop clearings within dense indigenous forest.",
+      "As families gradually moved into surrounding lowlands during the 20th century, the old village clearings were not abandoned. They transformed into sacred ancestral grounds cared for by the Kambi—traditional councils of elders responsible for prayers, reconciliation oaths, burials, and customary law.",
+      "Under strict ancestral rules forbidding tree-cutting, charcoal burning, or farming within the groves, the Kaya forests survived while surrounding landscapes cleared. Today over 50 distinct Kaya sites shelter rare coastal trees, butterflies, birds, and medicinal plants—living proof that spiritual reverence and ecological protection grow from the same root."
+    ],
+    sacredTerms: [
+      {
+        term: "Mijikenda",
+        language: "Bantu coastal",
+        meaning: "Literally ‘the nine villages’ or nine kindred coastal communities sharing Kaya heritage."
+      },
+      {
+        term: "Kaya (pl. Makaya)",
+        language: "Mijikenda",
+        meaning: "Ancestral hilltop forest clearing revered as a spiritual home and ecological sanctuary."
+      },
+      {
+        term: "Kambi",
+        language: "Mijikenda",
+        meaning: "Traditional council of elders entrusted with sacred rituals, mediation, and forest rules."
+      }
+    ],
+    livingPractice:
+      "Entry into inner Kaya clearings follows elder permission, quiet conduct, and respect for ancient burial markers (vigango), keeping forest paths undisturbed as places of prayer and oath-taking.",
+    stewardshipNote:
+      "Inscribed as a UNESCO World Heritage Site (2008) with living traditions safeguarded as Intangible Cultural Heritage (2009), the Kayas remain threatened by land pressure and urgently rely on passing elder knowledge to youth.",
+    relatedProverb: {
+      quote: "A river that forgets its source will surely dry up.",
+      source: "Yoruba / Igbo proverb"
+    },
     readTime: "6 min read",
-    image: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=700&q=75",
-    pdfTitle: "Water is Life: African River Stewardship Guide",
-    pdfSize: "3.1 MB PDF"
+    image: kayaForestImg
   },
   {
     id: "lore-4",
-    title: "Ubuntu Cosmology: The Web of Belonging",
-    subtitle: "Understanding the profound philosophical foundation that defines traditional African governance, justice, and community care.",
-    category: "Mythology",
-    region: "Southern & Central Africa",
-    summary: "Unlike Western individualism ('I think, therefore I am'), African Ubuntu declares: 'I am because we are, and since we are, therefore I am.'",
+    title: "Ol Doinyo Lengai & the Rift Valley: Mountain of God",
+    subtitle:
+      "Maasai cosmology of sky and rain, pastoral resting grounds, and consensus counsel beneath an active volcanic peak.",
+    category: "Sacred Geography",
+    region: "East Africa",
+    location: "Great Rift Valley, Northern Tanzania & Southern Kenya",
+    peoples: ["Maasai", "Samburu", "Sonjo", "Datoga"],
+    summary:
+      "Rising south of Lake Natron, Ol Doinyo Lengai is the world’s only active carbonatite volcano—honored by the Maasai as the earthly dwelling place of Enkai.",
     fullText: [
-      "Ubuntu (in Zulu/Xhosa), Utu (in Swahili), Botho (in Sotho), or Hunhu (in Shona) is not merely a social etiquette—it is an ontology of existence. It asserts that a person only becomes fully human through their compassionate relationships with other human beings and the natural world.",
-      "In traditional restorative justice (such as the Gacaca courts in Rwanda or the dare in Zimbabwe), when an individual errs, the community does not seek retribution to cast them out. Instead, elders gather to remind the person of their divine identity and reintegrate them into the harmony of the circle.",
-      "SUT Africa applies Ubuntu to ecological conservation: the trees, rivers, elephants, and bees are also our 'relatives' in the great circle of life. When we destroy a forest, we diminish our own humanity."
+      "Standing starkly above the acacia plains of the Great Rift Valley, Ol Doinyo Lengai rises nearly 3,000 meters above sea level. Uniquely on Earth, it erupts natrocarbonatite lava that cools quickly and turns chalk-white in the open air—giving the volcano a shifting appearance against the dry golden plain.",
+      "In Maa tradition, the mountain is Ol Doinyo Lengai: ‘The Mountain of God.’ Enkai, meaning both Creator and sky/rain, is understood through living seasonal balance: Enkai Narok (the dark, benevolent sky heavy with life-giving rain) and Enkai Na-nyokie (the stern red sky felt during drought and lightning).",
+      "That deep awareness of rain and dry seasons shaped practical stewardship. Rather than exhausting grasslands all year, pastoralist communities set aside reserved pastures (olopololi) close to homesteads so native grasses can rest and seed—sustaining calves, milking herds, and wild grazers together."
     ],
+    sacredTerms: [
+      {
+        term: "Ol Doinyo Lengai",
+        language: "Maa",
+        meaning: "‘The Mountain of God’ — active sacred volcano in the Great Rift Valley."
+      },
+      {
+        term: "Enkai Narok / Na-nyokie",
+        language: "Maa",
+        meaning: "The benevolent black rain sky and the stern red drought sky — dual reflections of nature’s power."
+      },
+      {
+        term: "Olopololi",
+        language: "Maa",
+        meaning: "Protected dry-season grazing reserve allowing grass to regenerate for community livestock."
+      }
+    ],
+    livingPractice:
+      "Community decisions are guided by patient age-set dialogue led by spokespersons (olaigwenani), seeking balance between grazing needs, wildlife corridors, and peace with neighboring communities.",
+    stewardshipNote:
+      "Open rangelands and seasonal migration corridors keep both wild herds and pastoralist livelihoods resilient as rainfall patterns grow less predictable across East Africa.",
+    relatedProverb: {
+      quote: "A lion can run faster than we can, but we can run farther.",
+      source: "Maasai saying on shared endurance"
+    },
+    readTime: "6 min read",
+    image: riftValleyImg
+  },
+  {
+    id: "lore-5",
+    title: "The Baobab (Adansonia digitata): Tree of Council & Life",
+    subtitle:
+      "From West African Griots to coastal Swahili towns, why Africa’s upside-down tree serves as reservoir, pharmacy, and gathering shade.",
+    category: "Sacred Flora & Fauna",
+    region: "Pan-African",
+    location: "Sahel, Savannas & Coastal Lowlands Across Africa",
+    peoples: ["Serer", "Wolof", "Dogon", "Shona", "Kamba", "Swahili", "San"],
+    summary:
+      "Living for centuries to over a thousand years, the baobab holds vast water in its fibrous trunk, nourishes children with Vitamin C-rich fruit, and shelters village counsel.",
+    fullText: [
+      "Known as mbuyu in Swahili, guy in Wolof, and muuyu in Kamba and Gĩkũyũ, the African baobab (Adansonia digitata) anchors village memory from Senegal to Kenya to Zimbabwe. Because its thick leafless branches resemble gnarled roots raised toward the sky, stories across the continent say the Creator planted it upside down as a gentle lesson in humility.",
+      "From that humility grew extraordinary generosity. Its soft fibrous trunk stores large reserves of water through dry seasons. Its tangy fruit pulp (ubuyu), dried leaves, and bark have served as food and traditional medicine for generations, while hollowed ancient trunks have offered shelter and meeting places.",
+      "In West African Griot heritage, storytellers, poets, and musicians historically gathered beneath ancient baobabs—recognizing that a community’s memory needs roots as wide and patient as the tree itself."
+    ],
+    sacredTerms: [
+      {
+        term: "Mbuyu / Ubuyu",
+        language: "Swahili",
+        meaning: "The baobab tree and its nutrient-rich dry powdery fruit harvested across coastal and inland towns."
+      },
+      {
+        term: "Griot (Jali)",
+        language: "Mandinka / West African",
+        meaning: "Living keeper of genealogy, oral history, peacemaking counsel, and song."
+      },
+      {
+        term: "Adansonia digitata",
+        language: "Botanical",
+        meaning: "The native African baobab species capable of living for over a thousand years."
+      }
+    ],
+    livingPractice:
+      "Under baobab shade in countless villages, disputes are mediated calmly, market goods are exchanged, and evening stories pass from grandparents to children before dark.",
+    stewardshipNote:
+      "Scientists have documented several of southern Africa’s oldest monumental baobabs collapsing in recent decades amid rising temperatures and prolonged droughts, making protection of young saplings vital.",
+    relatedProverb: {
+      quote:
+        "Wisdom is like a baobab tree; no individual can embrace it with their arms alone.",
+      source: "Ewe / Akan proverb"
+    },
     readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=75",
-    pdfTitle: "The Philosophy of Ubuntu - Educational Charter",
-    pdfSize: "1.5 MB PDF"
+    image: baobabImg
+  },
+  {
+    id: "lore-6",
+    title: "The Nile Basin: River of Shared Destiny",
+    subtitle:
+      "Tracing the waters where the White Nile and Blue Nile meet—binding eleven African nations into one living lifeline.",
+    category: "Cosmology",
+    region: "East & North Africa",
+    location: "From Lake Victoria & Lake Tana to the Mediterranean",
+    peoples: ["Baganda", "Acholi", "Shilluk", "Dinka", "Amhara", "Oromo", "Nubian", "Egyptian"],
+    summary:
+      "Flowing roughly 6,650 kilometers through eleven countries, the Nile teaches a timeless lesson: what happens upstream shapes life for every community downstream.",
+    fullText: [
+      "Two great arteries form the Nile. The White Nile flows north from the Lake Victoria basin (Kiira / Nnalubaale) through Uganda’s wetlands and South Sudan’s vast Sudd marshes. The Blue Nile (Abay) rushes down from Lake Tana in the Ethiopian Highlands, carrying volcanic silt shaped by highland rains. At Khartoum—known as al-Mogran, the meeting place—the two rivers join without erasing either source.",
+      "Across millennia, diverse spiritual and cultural traditions grew along its banks. In ancient Egyptian and Nubian cosmology, the annual flood (Akhet) marked the renewal of soil and harvest. In Ethiopia’s highlands, the source springs of the Blue Nile remain honored in local tradition and centuries-old monastic life.",
+      "No single tribe or nation owns the rain falling on highland peaks or the river winding to the delta. Caring for shared watersheds across borders is Ubuntu written in geography."
+    ],
+    sacredTerms: [
+      {
+        term: "Abay",
+        language: "Amharic",
+        meaning: "The Blue Nile — rising from Lake Tana and carrying fertile highland silt."
+      },
+      {
+        term: "Al-Mogran",
+        language: "Arabic / Sudanese",
+        meaning: "‘The confluence’ at Khartoum where the White Nile and Blue Nile merge."
+      },
+      {
+        term: "Akhet",
+        language: "Ancient Egyptian",
+        meaning: "The annual season of inundation that brought fresh river silt and agricultural renewal."
+      }
+    ],
+    livingPractice:
+      "From highland soil terracing in Ethiopia to papyrus wetland protection in Uganda and seasonal irrigation downstream, generations have learned to read river levels as a shared calendar.",
+    stewardshipNote:
+      "Eleven African nations share the Nile Basin. Honest dialogue, watershed restoration, and mutual respect among upstream and downstream neighbors remain essential to peace and food security.",
+    relatedProverb: {
+      quote: "When spider webs unite, they can tie up a lion.",
+      source: "Amhara / Oromo proverb · Dir biaber anbesa yiasir"
+    },
+    readTime: "6 min read",
+    image: nileImg
+  },
+  {
+    id: "lore-7",
+    title: "Great Zimbabwe (Dzimba dza Mabwe): Stone Without Mortar",
+    subtitle:
+      "The architectural mastery, ancestral worldview, and trade networks of southern Africa’s medieval city of stone.",
+    category: "Sacred Sites & Heritage",
+    region: "Southern Africa",
+    location: "Masvingo Province, Zimbabwe",
+    peoples: ["Shona", "Karanga", "Kalanga", "Venda"],
+    summary:
+      "Built by Shona ancestors between the 11th and 15th centuries using precision-fitted granite without mortar, Great Zimbabwe stands as a monument to African engineering and spiritual life.",
+    fullText: [
+      "The name Zimbabwe comes directly from the Shona phrase Dzimba dza mabwe—‘houses of stone’—referring to the towering curved granite walls built between roughly the 11th and 15th centuries in what is now Masvingo Province. Spanning nearly 720 hectares, the Hill Complex, Valley Ruins, and Great Enclosure were crafted from hand-dressed granite blocks laid without a single drop of mortar.",
+      "At its height, Great Zimbabwe connected inland gold, copper, and ivory producers to Swahili trading ports along the Indian Ocean coast—linking southern Africa’s plateau with East African, Arabian, and Asian commerce.",
+      "Carved into monoliths overlooking the stone enclosures stood eight soapstone birds (Zimbabwe Birds), often linked in Shona tradition to the Hungwe (fish eagle / bateleur eagle), revered as a messenger between ancestors, rain, and living elders. The site reminds every generation that African sovereignty, beauty, and craftsmanship rest on deep, ancient foundations."
+    ],
+    sacredTerms: [
+      {
+        term: "Dzimba dza mabwe",
+        language: "Shona",
+        meaning: "‘Houses of stone’ — describing Great Zimbabwe’s dry-stone granite enclosures."
+      },
+      {
+        term: "Hungwe",
+        language: "Shona",
+        meaning: "Sacred eagle motif associated with the carved soapstone Zimbabwe Birds."
+      },
+      {
+        term: "Hunhu",
+        language: "Shona",
+        meaning: "Moral dignity, compassion, and relational humanity — the Shona expression of Ubuntu."
+      }
+    ],
+    livingPractice:
+      "Shona tradition honors the ancestral link to the hill, keeping dry-stone masonry skills alive through careful heritage conservation and honoring the Zimbabwe Bird as a lasting symbol of identity.",
+    stewardshipNote:
+      "Inscribed on UNESCO’s World Heritage List in 1986, Great Zimbabwe requires ongoing traditional stone-wall restoration to protect ancient masonry from erosion and overgrowth.",
+    relatedProverb: {
+      quote: "A zebra takes its stripes wherever it goes.",
+      source: "Maasai proverb on lasting identity and heritage"
+    },
+    readTime: "6 min read",
+    image: greatZimbabweImg
+  },
+  {
+    id: "lore-8",
+    title: "Ubuntu, Utu, Botho & Hunhu: The Web of Unity in Diversity",
+    subtitle:
+      "How different African languages name the same living ethic of mutual care, restorative justice, and belonging.",
+    category: "Mythology",
+    region: "Pan-African",
+    location: "Shared Across Southern, Central, East & West Africa",
+    peoples: ["Zulu", "Xhosa", "Swahili", "Sotho", "Tswana", "Shona", "Luo", "Gĩkũyũ"],
+    summary:
+      "Across dozens of languages, African philosophy declares that a person grows whole only through compassionate relationships—without erasing any tribe’s distinct voice.",
+    fullText: [
+      "What Zulu and Xhosa speakers call Ubuntu finds close kin across the continent: Utu in Swahili, Botho in Sotho and Tswana, Hunhu in Shona, Riwruok in Dholuo, and Ndundu (unity in counsel) in Gĩkũyũ. Each word holds a distinct cultural flavor, yet together they point toward one living truth: no human being walks entirely alone.",
+      "In traditional restorative justice—whether practiced around a Tswana kgotla, a coastal Mijikenda kambi, or a village baraza beneath an acacia—harm is addressed by bringing families together to speak truth, make amends, and repair broken trust so the community heals rather than fractures.",
+      "Crucially, Ubuntu never demands that every tribe become identical. True unity in diversity celebrates distinct tongues, beads, dances, and histories—knowing that a cloth woven from one thread alone has neither strength nor pattern."
+    ],
+    sacredTerms: [
+      {
+        term: "Ubuntu / Utu",
+        language: "Nguni / Swahili",
+        meaning: "Humanity expressed through compassion, dignity, and care for others."
+      },
+      {
+        term: "Botho / Hunhu",
+        language: "Sotho-Tswana / Shona",
+        meaning: "Living character rooted in respect, humility, and responsibility to community."
+      },
+      {
+        term: "Baraza / Kgotla",
+        language: "Swahili / Setswana",
+        meaning: "Open community gathering place for honest dialogue, mediation, and shared counsel."
+      }
+    ],
+    livingPractice:
+      "Asking after a neighbor’s family, cattle, rains, and elders before turning to business affirms that relationships precede transactions.",
+    stewardshipNote:
+      "Extending Ubuntu beyond human neighbors to rivers, trees, soils, and wildlife helps restore the ecological balance left behind when we treat the living world as a commodity.",
+    relatedProverb: {
+      quote: "If you want to go fast, go alone. If you want to go far, go together.",
+      source: "Pan-African proverb"
+    },
+    readTime: "5 min read",
+    image: "/assets/aistudio/1001082619_734219e5.jpg"
   }
 ];
 
@@ -229,17 +379,19 @@ export const PROVERBS: Proverb[] = [
     id: "prov-1",
     quote: "If you want to go fast, go alone. If you want to go far, go together.",
     tribe: "Ashanti / Proverbial Consensus",
-    country: "Ghana / African",
-    meaning: "True achievement requires communal patience, mutual support, and solidarity rather than solitary competition.",
+    country: "Ghana / Pan-African",
+    meaning:
+      "True achievement requires communal patience, mutual support, and solidarity rather than solitary competition.",
     theme: "Unity",
-    pronunciationHint: "An ancient adage celebrated across the entire continent."
+    pronunciationHint: "An adage celebrated across the continent."
   },
   {
     id: "prov-2",
     quote: "When spider webs unite, they can tie up a lion.",
     tribe: "Amhara / Oromo",
     country: "Ethiopia",
-    meaning: "Even the smallest and most vulnerable individuals, when organized in harmony and unity, can overcome immense obstacles.",
+    meaning:
+      "Even the smallest and most vulnerable individuals, when organized in harmony and unity, can overcome immense obstacles.",
     theme: "Unity",
     pronunciationHint: "In Amharic: 'Dir biaber anbesa yiasir'."
   },
@@ -248,25 +400,27 @@ export const PROVERBS: Proverb[] = [
     quote: "The earth is not ours; it is a treasure we hold in trust for future generations.",
     tribe: "Yoruba",
     country: "Nigeria",
-    meaning: "We are stewards, not owners, of nature. Every harvest must leave seed for the children yet unborn.",
+    meaning:
+      "We are stewards, not owners, of nature. Every harvest must leave seed for the children yet unborn.",
     theme: "Nature & Earth",
-    pronunciationHint: "Reflects the Yoruba reverence for Ile-Ere (Mother Earth)."
+    pronunciationHint: "Reflects reverence for Mother Earth."
   },
   {
     id: "prov-4",
     quote: "Wisdom is like a baobab tree; no individual can embrace it with their arms alone.",
     tribe: "Ewe / Akan",
     country: "Ghana / Togo",
-    meaning: "Knowledge is vast and multi-faceted. We need the perspectives of elders from every tribe and nation to grasp total truth.",
-    theme: "Wisdom",
-    pronunciationHint: "Nyansa ye baobab..."
+    meaning:
+      "Knowledge is vast and multi-faceted. We need perspectives from every community to grasp fuller truth.",
+    theme: "Wisdom"
   },
   {
     id: "prov-5",
     quote: "A single bracelet does not jingle.",
     tribe: "Congo / Swahili",
     country: "DR Congo / Kenya",
-    meaning: "We need the presence and cooperation of others to make joyful noise and create meaningful impact in society.",
+    meaning:
+      "We need the presence and cooperation of others to create meaningful impact in society.",
     theme: "Community",
     pronunciationHint: "In Swahili: 'Kikuku kimoja hakilii'."
   },
@@ -275,83 +429,88 @@ export const PROVERBS: Proverb[] = [
     quote: "However long the night, the dawn will break.",
     tribe: "Hausa",
     country: "Nigeria / Niger",
-    meaning: "No matter how dark times of conflict or ecological hardship may seem, perseverance and faith will always bring renewal.",
-    theme: "Patience & Courage",
-    pronunciationHint: "In Hausa: 'Kome nisan jifa, kasa za shi dawo'."
+    meaning:
+      "No matter how difficult times of hardship may seem, perseverance and hope bring renewal.",
+    theme: "Patience & Courage"
   },
   {
     id: "prov-7",
     quote: "He who conceals his disease cannot expect to be cured.",
     tribe: "Sidama / Oromo",
     country: "Ethiopia",
-    meaning: "Honesty in dialogue—whether regarding communal grievances or environmental decay—is the necessary first step toward healing.",
-    theme: "Wisdom",
-    pronunciationHint: "Encourages open truth-telling in elder circles."
+    meaning:
+      "Honesty in dialogue is the necessary first step toward healing within a community.",
+    theme: "Wisdom"
   },
   {
     id: "prov-8",
     quote: "A river that forgets its source will surely dry up.",
     tribe: "Yoruba / Igbo",
     country: "Nigeria",
-    meaning: "Never abandon your ancestral heritage, cultural identity, or spiritual roots as you navigate the modern world.",
+    meaning:
+      "Never abandon your ancestral heritage, cultural identity, or roots as you navigate the modern world.",
+    theme: "Community"
+  },
+  {
+    id: "prov-9",
+    quote: "One person alone cannot put a roof on the granary.",
+    tribe: "Luo",
+    country: "Kenya / Tanzania / Uganda",
+    meaning:
+      "Big community work requires many hands working together—what one person cannot lift, a united circle completes with joy.",
+    theme: "Unity",
+    pronunciationHint: "In Dholuo: 'Ng’at achiel ok yie tat dero.'"
+  },
+  {
+    id: "prov-10",
+    quote: "One fingernail cannot crush a louse.",
+    tribe: "Luo",
+    country: "Kenya / Tanzania / Uganda",
+    meaning:
+      "We depend on one another for everyday strength; true cooperation (riwruok) turns small efforts into shared victory.",
     theme: "Community",
-    pronunciationHint: "Odo ti ko gbagbe orisun re..."
-  }
-];
-
-export const PARTNERS: PartnerOrg[] = [
-  {
-    id: "part-1",
-    name: "Green Belt Movement Africa",
-    logo: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=300&q=80",
-    category: "Ecological Conservation",
-    website: "https://greenbeltmovement.org",
-    description: "Continuing the legacy of Nobel Laureate Wangari Maathai by empowering women to plant trees, restore watersheds, and protect climate resilience.",
-    country: "Kenya"
+    pronunciationHint: "In Dholuo: 'Kogno achiel ok neg onyuogo.'"
   },
   {
-    id: "part-2",
-    name: "Kalahari Peoples Fund",
-    logo: "https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=300&q=80",
-    category: "Indigenous Rights",
-    website: "https://kalaharipeoples.org",
-    description: "Supporting the land rights, clean water access, and cultural preservation of the San, Bakgalagadi, and other indigenous peoples of Southern Africa.",
-    country: "Botswana / Namibia"
+    id: "prov-11",
+    quote:
+      "The land does not benefit the one who clears it, but the one who farms it after it is cleared.",
+    tribe: "Kikuyu",
+    country: "Kenya",
+    meaning:
+      "Land is an intergenerational trust: the patient labor of elders prepares fertile ground for children yet to come.",
+    theme: "Nature & Earth",
+    pronunciationHint: "In Gĩkũyũ: 'Gĩthaka gĩtigunaga mumi, kĩgunaga mũki.'"
   },
   {
-    id: "part-3",
-    name: "African Griot & Oral History Network",
-    logo: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80",
-    category: "African Heritage",
-    website: "https://panafricangriots.org",
-    description: "Digitizing and preserving thousands of hours of traditional kora music, genealogy recitations, and village wisdom across West and Sahelian Africa.",
-    country: "Senegal / Mali"
+    id: "prov-12",
+    quote:
+      "The counsel and unity of the homestead is greater than that of the wider village.",
+    tribe: "Kikuyu",
+    country: "Kenya",
+    meaning:
+      "Healing and harmony begin at home—when families stand united in respect, the wider community grows strong.",
+    theme: "Community",
+    pronunciationHint: "In Gĩkũyũ: 'Ndundu ya mũciĩ ĩkĩrĩte ya itũũra.'"
   },
   {
-    id: "part-4",
-    name: "African Traditional Medicine Guild (ATMG)",
-    logo: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80",
-    category: "Traditional Medicine",
-    website: "https://traditionalmedicineafrica.org",
-    description: "Promoting ethical research, conservation of rare medicinal plants, and integration of accredited traditional healers into regional primary healthcare.",
-    country: "South Africa / Ghana"
+    id: "prov-13",
+    quote: "A zebra takes its stripes wherever it goes.",
+    tribe: "Maasai",
+    country: "Kenya / Tanzania",
+    meaning:
+      "Each person and tribe carries distinct heritage and identity wherever they walk—diversity is something to honor, never to hide.",
+    theme: "Wisdom",
+    pronunciationHint: "A traditional Maasai proverb on identity and character."
   },
   {
-    id: "part-5",
-    name: "Rift Valley Indigenous Stewardship Trust",
-    logo: "https://images.unsplash.com/photo-1516026974298-531bf4251037?auto=format&fit=crop&w=300&q=80",
-    category: "Ecological Conservation",
-    website: "https://riftstewardship.org",
-    description: "Uniting pastoralist Maasai and Samburu communities to establish wildlife corridors and protect sacred springs along the Great Rift Valley escarpment.",
-    country: "Kenya / Tanzania"
-  },
-  {
-    id: "part-6",
-    name: "Continental Ubuntu Peace Council",
-    logo: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=300&q=80",
-    category: "African Heritage",
-    website: "https://ubuntucouncil.org",
-    description: "Deploying traditional elder mediation teams to resolve ethnic conflicts, foster youth dialogue, and promote restorative justice across borders.",
-    country: "African"
+    id: "prov-14",
+    quote: "A lion can run faster than we can, but we can run farther.",
+    tribe: "Maasai",
+    country: "Kenya / Tanzania",
+    meaning:
+      "Raw isolated force fades quickly, yet a patient community walking side by side endures across long seasons and great distances.",
+    theme: "Patience & Courage",
+    pronunciationHint: "A traditional Maasai saying honoring shared endurance."
   }
 ];
